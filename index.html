@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice AW Photography - Pak Dony</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            --bg-dark: #09090b;
+            --surface-dark: #18181b;
+            --surface-light: #27272a;
+            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+            --glow: 0 0 30px rgba(168, 85, 247, 0.4);
+            --text-main: #ffffff;
+            --text-muted: #a1a1aa;
+            --border: rgba(255, 255, 255, 0.1);
+            --neon-accent: #a855f7;
+            --success: #10b981;
+            --shopee-orange: #ee4d2d;
+        }
+
+        * { box-sizing: border-box; font-family: 'Outfit', sans-serif; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at 50% 10%, rgba(168, 85, 247, 0.15) 0%, transparent 40%);
+            color: var(--text-main);
+            padding: 30px 15px;
+            line-height: 1.5;
+        }
+
+        .container { max-width: 500px; margin: 0 auto; }
+
+        /* --- REVEAL ANIMATION --- */
+        .reveal { opacity: 0; transform: translateY(20px); transition: all 0.6s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        header { text-align: center; margin-bottom: 40px; }
+        h1 { font-size: 32px; font-weight: 800; background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase; letter-spacing: 2px; }
+        .brand-sub { color: var(--text-muted); font-size: 14px; letter-spacing: 3px; font-weight: 600; }
+
+        .card { background: rgba(24, 24, 27, 0.7); backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 24px; padding: 25px; margin-bottom: 20px; position: relative; overflow: hidden; }
+        .card-label { font-size: 11px; font-weight: 700; color: var(--neon-accent); text-transform: uppercase; letter-spacing: 1.5px; display: block; margin-bottom: 15px; }
+
+        .billing-to h2 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+        .billing-to p { color: var(--text-muted); font-size: 14px; }
+
+        .item-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+        .item-row:last-of-type { border-bottom: none; }
+        .item-name { color: #d4d4d8; }
+        .item-price { font-weight: 600; }
+
+        .total-section { margin-top: 15px; padding-top: 15px; border-top: 2px solid var(--border); text-align: right; }
+        .total-label { font-size: 13px; color: var(--text-muted); }
+        .total-amount { display: block; font-size: 28px; font-weight: 800; color: var(--success); text-shadow: 0 0 20px rgba(16, 185, 129, 0.3); }
+
+        .link-group { display: flex; flex-direction: column; gap: 10px; }
+        .btn-link { background: var(--surface-light); border: 1px solid var(--border); padding: 14px 20px; border-radius: 16px; color: white; text-decoration: none; font-size: 14px; display: flex; justify-content: space-between; align-items: center; transition: 0.3s; }
+        .btn-link:hover { border-color: var(--neon-accent); background: rgba(168, 85, 247, 0.1); }
+        .status-tag { font-size: 11px; color: #fbbf24; font-weight: 600; }
+
+        .bank-info { background: linear-gradient(180deg, rgba(168, 85, 247, 0.1) 0%, var(--surface-dark) 100%); border: 1px solid rgba(168, 85, 247, 0.3); }
+        .acc-number { font-size: 22px; font-weight: 700; letter-spacing: 1px; display: block; margin: 10px 0 15px 0; color: #fff; }
+        
+        .btn-copy { width: 100%; padding: 12px; border-radius: 12px; font-weight: 700; cursor: pointer; transition: 0.3s; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+        .btn-copy-bsi { background: var(--primary-gradient); color: white; border: none; box-shadow: var(--glow); }
+        .btn-copy-shopee { background: transparent; border: 1px solid var(--shopee-orange); color: var(--shopee-orange); }
+
+        footer { text-align: center; padding: 40px 0; color: var(--text-muted); font-size: 13px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="reveal">
+            <p class="brand-sub">AW PHOTOGRAPHY</p>
+            <h1>INVOICE</h1>
+        </header>
+
+        <div class="card billing-to reveal">
+            <span class="card-label">Billing To</span>
+            <h2>Pak Dony</h2>
+            <p>SCIENCE.EXPERIMENT.ID</p>
+        </div>
+
+        <div class="card reveal">
+            <span class="card-label">Rincian Layanan</span>
+            <div class="item-row"><span class="item-name">Jasa Foto Video</span><span class="item-price">Rp 200.000</span></div>
+            <div class="item-row"><span class="item-name">Sewa iPhone</span><span class="item-price">Rp 150.000</span></div>
+            <div class="item-row"><span class="item-name">Baterai Grip</span><span class="item-price">Rp 40.000</span></div>
+            <div class="total-section">
+                <span class="total-label">Total Tagihan</span>
+                <span class="total-amount">Rp 390.000</span>
+            </div>
+        </div>
+
+        <div class="card reveal">
+            <span class="card-label">Link Hasil Kerja</span>
+            <div class="link-group">
+                <a href="https://drive.google.com/drive/folders/1D-pXS36MYyhWJXYUX0DxHODjuQ_QY7td?usp=sharing" target="_blank" class="btn-link">
+                    <div>Video Mentah (74 GB)<br><span class="status-tag">⌛ Sedang Proses Upload</span></div>
+                    <span>→</span>
+                </a>
+                <a href="https://drive.google.com/drive/folders/11VDoczmTbsFgo1xRtqdSN8tOtqqNm1by?usp=sharing" target="_blank" class="btn-link">Video Edited (Reels) <span>→</span></a>
+                <a href="https://drive.google.com/drive/folders/1cAzElHQyqYXh2MWHiJG3cgqMkwb35-Ag?usp=sharing" target="_blank" class="btn-link">Foto Edited <span>→</span></a>
+            </div>
+        </div>
+
+        <div class="card bank-info reveal">
+            <span class="card-label">Pembayaran Bank</span>
+            <p style="font-size: 14px; margin-bottom: 2px;">Bank Syariah Indonesia (BSI)</p>
+            <p style="font-weight: 600; font-size: 15px; margin-bottom: 10px;">A/N ADHI WIJAYA</p>
+            <span class="acc-number" id="norek">6555556665</span>
+            <button class="btn-copy btn-copy-bsi" onclick="copyText('norek', this)">Salin Nomor Rekening</button>
+        </div>
+
+        <div class="card reveal" style="border-left: 4px solid var(--shopee-orange);">
+            <span class="card-label" style="color: var(--shopee-orange);">E-Wallet</span>
+            <p style="font-size: 14px; margin-bottom: 2px;">ShopeePay</p>
+            <p style="font-weight: 600; font-size: 15px; margin-bottom: 10px;">A/N ezafarra123</p>
+            <span class="acc-number" id="noshopee" style="color: var(--shopee-orange);">085133748005</span>
+            <button class="btn-copy btn-copy-shopee" onclick="copyText('noshopee', this)">Salin Nomor ShopeePay</button>
+        </div>
+
+        <footer class="reveal">
+            <p>© 2026 AW PHOTOGRAPHY STUDIO</p>
+            <p style="margin-top: 5px;">Terima kasih atas kerja samanya!</p>
+        </footer>
+    </div>
+
+    <script>
+        function copyText(elementId, btn) {
+            const text = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(text);
+            
+            const originalText = btn.innerText;
+            btn.innerText = 'BERHASIL DISALIN!';
+            
+            const originalBg = btn.style.background;
+            const originalBorder = btn.style.borderColor;
+            const originalColor = btn.style.color;
+
+            btn.style.background = '#10b981';
+            btn.style.borderColor = '#10b981';
+            btn.style.color = 'white';
+            
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.background = originalBg;
+                btn.style.borderColor = originalBorder;
+                btn.style.color = originalColor;
+                btn.removeAttribute('style'); // Reset to CSS class
+            }, 2000);
+        }
+
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 80) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        window.onload = reveal;
+    </script>
+</body>
+</html>
